@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tally officer view - simulated clickable demo | BetaCipher</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--navy:#0e1c38;--navy2:#162b52;--teal:#1f8a7a;--tealbg:#e6f4f1;--ink:#17233d;--mut:#5b6784;--line:#e3e8f1;--bg:#f3f5f9;--red:#b3361f;--redbg:#fde9e5;--amb:#8a5a00;--ambbg:#fdf0d2;--blue:#4a74c4}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+.banner{background:#fff4d6;color:#5b4300;text-align:center;font-weight:600;font-size:.78rem;padding:6px 12px;position:sticky;top:0;z-index:30}
+/* login */
+.login{min-height:calc(100vh - 30px);display:grid;grid-template-columns:1.1fr 1fr}
+.login-l{background:linear-gradient(155deg,var(--navy),#1d3b73);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.login-l h1{font-size:2.3rem;line-height:1.15;margin:0;max-width:460px}.login-l p{color:#b9c7e6;max-width:430px;margin:0}
+.login-l ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px;color:#dbe5fb;font-size:.92rem}.login-l li:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#5fd1bd;margin-right:10px}
+.login-r{display:flex;align-items:center;justify-content:center;padding:30px}
+.lbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;width:100%;max-width:380px;box-shadow:0 10px 30px rgba(14,28,56,.08)}
+.lbox h2{margin:0 0 4px}.lbox label{display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin:14px 0 4px}
+.lbox input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#f8f9fc}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;min-height:44px}.btn:hover{background:#18766a}
+.btn.full{width:100%;margin-top:18px}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{background:#f3f5f9}
+.btn.sm{padding:8px 14px;min-height:38px;font-size:.88rem}
+.hint{font-size:.76rem;color:var(--mut);margin-top:12px}
+/* app */
+.app{display:flex;min-height:calc(100vh - 30px)}
+.side{width:236px;background:var(--navy);color:#fff;padding:18px 12px;flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:30px;height:calc(100vh - 30px);align-self:flex-start}
+.brand{font-weight:800;font-size:1.05rem;margin:2px 10px 16px;display:flex;align-items:center;gap:8px}.brand i{width:10px;height:10px;background:#5fd1bd;border-radius:3px;display:inline-block}
+.side nav{display:flex;flex-direction:column;gap:3px}
+.side nav button{background:none;border:0;color:#c3cfeb;text-align:left;padding:10px 12px;border-radius:9px;min-height:42px;display:flex;justify-content:space-between;align-items:center}
+.side nav button:hover{background:#15294f}.side nav button.on{background:#223f7a;color:#fff;font-weight:700}
+.badge{background:#e4572e;color:#fff;font-size:.68rem;font-weight:800;border-radius:99px;padding:1px 8px}
+.sidecase{margin-top:auto;border-top:1px solid #28406f;padding:14px 10px 4px;font-size:.78rem;color:#98aad6;display:flex;flex-direction:column;gap:2px}.sidecase strong{color:#fff;font-size:.88rem}
+.main{flex:1;min-width:0}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 28px;display:flex;align-items:center;gap:14px;position:sticky;top:30px;z-index:20}
+.crumb{font-size:.85rem;color:var(--mut)}.crumb b{color:var(--ink)}
+
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--navy2);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.page{padding:24px 28px 50px;max-width:1120px}
+h1{font-size:1.6rem;margin:0 0 2px}h2{font-size:1.05rem;margin:28px 0 12px}h3{margin:0;font-size:1rem}
+.sub{color:var(--mut);margin:0 0 18px}
+.journey{display:flex;gap:0;margin:0 0 22px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.jstep{flex:1;padding:11px 12px;border:0;background:#fff;text-align:left;border-right:1px solid var(--line);display:flex;gap:10px;align-items:center;min-height:54px}
+.jstep:last-child{border-right:0}.jstep:hover{background:#f7f9fc}
+.jn{width:26px;height:26px;border-radius:50%;background:var(--line);color:var(--mut);display:grid;place-items:center;font-size:.78rem;font-weight:800;flex-shrink:0}
+.jstep span{font-size:.82rem;line-height:1.25}.jstep small{display:block;color:var(--mut);font-size:.7rem}
+.jstep.done .jn{background:var(--teal);color:#fff}.jstep.cur{background:var(--tealbg)}.jstep.cur .jn{background:var(--navy);color:#fff}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.kpi strong{font-size:1.65rem;display:block;line-height:1.2}.kpi span{color:var(--mut);font-size:.8rem}
+.kpi em{display:block;font-style:normal;font-size:.72rem;color:var(--teal);font-weight:700;margin-top:4px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.cov{display:grid;gap:9px}.covrow{display:grid;grid-template-columns:130px 1fr 54px;gap:10px;align-items:center;font-size:.82rem}
+.covbar{height:9px;background:var(--line);border-radius:5px;overflow:hidden}.covbar i{display:block;height:100%;background:var(--teal)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;text-align:left;display:flex;flex-direction:column;gap:7px;align-items:flex-start;transition:.15s}
+.fcard:hover{border-color:var(--teal);box-shadow:0 6px 18px rgba(14,28,56,.08);transform:translateY(-1px)}
+.sev{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:2px 9px;border-radius:99px;display:inline-block}
+.sev.high{background:var(--redbg);color:var(--red)}.sev.medium{background:var(--ambbg);color:var(--amb)}
+.mk{font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--line);color:var(--mut)}.mk.Asked{background:#dfe9fb;color:#2c4f94}.mk.Explained{background:var(--tealbg);color:#136a5c}
+.fl{color:var(--mut);font-size:.9rem}.fm{font-size:.82rem}.fm b{color:var(--ink)}.go{color:var(--teal);font-weight:700;font-size:.85rem;margin-top:auto}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.list{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid var(--line)}.li:last-child{border:0}
+.li>div{flex:1;min-width:0;display:flex;flex-direction:column}.li span{color:var(--mut);font-size:.85rem}.li b{white-space:nowrap}.li u{text-decoration:none;color:var(--teal);font-weight:700;font-size:.85rem;white-space:nowrap}
+.li.click{cursor:pointer}.li.click:hover{background:#f7fafb}
+.checks .li{padding:10px 15px}.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}.dot.flag{background:#e4572e}.dot.ok{background:#3cb08f}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th{text-align:left;color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;background:#fafbfd}
+td{padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}tr:last-child td{border:0}
+tr.click{cursor:pointer;background:var(--tealbg)}tr.click td:first-child{color:var(--teal);font-weight:700}
+.back{background:none;border:0;color:var(--teal);font-weight:700;padding:6px 0;min-height:40px}
+.key{font-size:1.08rem;margin:6px 0 14px;max-width:720px}
+.marks{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
+.marks button{border:0;background:none;border-radius:99px;padding:7px 16px;min-height:36px;font-size:.88rem}.marks button.on{background:var(--navy);color:#fff}
+.note{color:var(--mut);font-size:.82rem;margin:10px 0 0}
+.settle{border-left:4px solid var(--teal);background:#fff;border-radius:8px;padding:12px 15px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 16px}.tabs button{background:none;border:0;padding:10px 14px;border-bottom:3px solid transparent;color:var(--mut);min-height:42px}.tabs button.on{color:var(--ink);font-weight:700;border-color:var(--teal)}
+.legend{display:flex;gap:16px;font-size:.78rem;color:var(--mut);margin:8px 0 0;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+svg{max-width:100%;height:auto;display:block}
+.yhead,.yr{display:grid;grid-template-columns:44px 1fr 84px 48px;gap:10px;align-items:center;font-size:.85rem;margin:6px 0}.yhead{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0 0 2px}
+.yb{height:14px;background:#eef1f7;border-radius:5px;overflow:hidden}.yb i{display:block;height:100%;border-radius:5px}.yv{text-align:right;color:var(--mut)}.ys{text-align:right;font-weight:700}.ys.lo{color:var(--teal)}
+.blocks{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}.blk{background:var(--teal);color:#fff;border-radius:10px;padding:18px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:112px;justify-content:space-between}.blk b{font-size:.86rem;white-space:nowrap}.blk span{font-size:.72rem;opacity:.85}
+.chead{font-weight:700;margin:0 0 12px}
+.acts{display:flex;gap:10px;align-items:center}.crumb{flex:1;min-width:0}.srch{display:flex;gap:8px}.srch input{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;font:inherit;min-width:250px}
+.btn.xs{padding:6px 12px;min-height:34px;font-size:.82rem}
+.gap{border-left:4px solid #e0a63a;background:#fff;border-radius:8px;padding:10px 14px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media(max-width:860px){.blocks{grid-template-columns:repeat(3,1fr)}.blk{flex-direction:row;min-height:0;padding:14px 12px}.srch{order:3;width:100%;margin:0}.srch input{flex:1;min-width:0}.top{flex-wrap:wrap;gap:8px 10px}.kpi strong{font-size:1.3rem}.kpi{padding:12px}.kpi span{font-size:.76rem}.tour .btn{width:100%}.yhead,.yr{grid-template-columns:38px 1fr 74px 40px;gap:6px;font-size:.78rem}}
+.doc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;max-width:640px;box-shadow:0 8px 24px rgba(14,28,56,.06)}
+.doc dl{display:grid;grid-template-columns:130px 1fr;gap:10px 14px;margin:14px 0 0}.doc dt{color:var(--mut);font-size:.82rem}.doc dd{margin:0;font-weight:600}
+.doc .amt{font-size:1.8rem;font-weight:800}
+.ta{width:100%;min-height:90px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;resize:vertical}
+.notes{display:grid;gap:8px;margin-top:12px}.nt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:.88rem}.nt small{color:var(--mut);display:block}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;font-size:.88rem;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.foot{color:var(--mut);font-size:.76rem;text-align:center;padding:16px}
+.tour{background:var(--tealbg);border:1px solid #bfe3da;border-radius:12px;padding:11px 15px;margin:0 0 18px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:.9rem}
+@media(max-width:860px){
+ .login{grid-template-columns:1fr}.login-l{padding:30px 22px}.login-l h1{font-size:1.7rem}
+ .app{flex-direction:column}.side{width:auto;max-width:100vw;overflow:hidden;height:auto;position:static;padding:10px 12px}.sidecase{display:none}.brand{margin:0 0 6px}
+ .side nav{flex-direction:row;overflow-x:auto}.side nav button{white-space:nowrap;min-height:40px;gap:8px}
+ .top{padding:10px 14px;top:30px;position:static}.page{padding:16px 14px 40px}
+ .grid4{grid-template-columns:1fr 1fr}.cards,.two{grid-template-columns:1fr}
+ .journey{overflow-x:auto}.jstep{min-width:150px}.li{flex-wrap:wrap}.doc dl{grid-template-columns:1fr}.covrow{grid-template-columns:100px 1fr 46px}
+}
+</style></head>
+<body><div class="banner">Simulated clickable demo, not an operational product. All names, numbers and figures are dummy data. <a href="/" style="color:inherit">Back to BetaCipher</a></div>
+<div id="app"></div><div id="toast"></div>
+<script>
+var CR='\u20b9';
+var FINDINGS=[
+ {id:'f1',n:1,sev:'High',title:'Split transfers',line:'9 identical payments of '+CR+'95 lakh to one supplier on one day.',money:CR+'8.55 Cr in one day',ev:'9 vouchers \u00b7 14 Feb 2024'},
+ {id:'f2',n:2,sev:'High',title:'Dealer identity',line:'Two suppliers carry GST numbers that are not valid. '+CR+'7.8 Cr was paid to them.',money:CR+'7.8 Cr paid',ev:'2 dealers \u00b7 numbers fail validation'},
+ {id:'f3',n:3,sev:'High',title:'Circular flow',line:CR+'4.25 Cr went out through both sister companies and came back. Three rounds.',money:CR+'4.25 Cr per round',ev:'9 vouchers \u00b7 3 rounds'},
+ {id:'f4',n:4,sev:'Medium',title:'Shape of the books',line:'Trade nearly stopped after FY21. Money kept moving anyway.',money:'a pattern, not one amount',ev:'FY22 onward'}];
+var YEARS=[['FY17',920,CR+'920 Cr',26],['FY18',760,CR+'760 Cr',25],['FY19',540,CR+'540 Cr',24],['FY20',410,CR+'410 Cr',20],['FY21',300,CR+'300 Cr',6],['FY22',188,CR+'188 Cr',1.6],['FY23',150,CR+'150 Cr',0],['FY24',120,CR+'120 Cr',0],['FY25',95,CR+'95 Cr',0],['FY26',70,CR+'70 Cr',0]];
+var SPLIT=[];for(var i=0;i<9;i++)SPLIT.push(['PYM/'+(2281+i),'14 Feb 2024','Madhav Polymers',CR+'95 lakh']);
+var LOOP=[['4 Jan 2024','PYM/2410','Arsha \u2192 Bhilosa'],['6 Jan 2024','PYM/055','Bhilosa \u2192 Karnavati'],['10 Jan 2024','RCP/1189','Karnavati \u2192 Arsha'],['18 Jan 2024','PYM/2441','Arsha \u2192 Bhilosa'],['20 Jan 2024','PYM/071','Bhilosa \u2192 Karnavati'],['24 Jan 2024','RCP/1206','Karnavati \u2192 Arsha'],['2 Feb 2024','PYM/2477','Arsha \u2192 Bhilosa'],['4 Feb 2024','PYM/088','Bhilosa \u2192 Karnavati'],['8 Feb 2024','RCP/1230','Karnavati \u2192 Arsha']].map(function(r){return r.concat([CR+'4.25 Cr'])});
+var ENT=[{name:'Arsha Textiles',role:'Company under review',inn:62,out:58},{name:'Bhilosa Trading Co',role:'Sister company',inn:15.5,out:15.5},{name:'Karnavati Exports',role:'Sister company',inn:14.1,out:14.1}];
+var CP=[['Madhav Polymers','Supplier. Includes '+CR+'8.55 Cr on one day.',CR+'14.2 Cr paid','f1'],['Rudraksh Trading Co','Supplier. GST number not valid.',CR+'6.7 Cr paid','f2'],['Shree Hari Trading','Supplier. Spread across the year.',CR+'3.2 Cr paid',''],['Venkat Polymers','Supplier. Spread across the year.',CR+'2.6 Cr paid',''],['Kesariya Impex','Supplier. GST number not valid.',CR+'1.1 Cr paid','f2'],['Customers combined','Received against sales invoices.',CR+'41.25 Cr received','']];
+var SETTLE={f1:'Invoices and delivery records behind the nine payments, and the reason for splitting them.',f2:"The suppliers' registration proof, or the portal's own record for these numbers.",f3:'Agreements or invoices behind each leg between the three companies.',f4:'An explanation of why trade stopped after FY21 while money kept moving.'};
+var STEPS=[['dash','Overview','Work covered'],['entities','Entities','Who moves money'],['flags','Flagged movement','Four to review'],['voucher','Voucher','The entry itself'],['paper','Review note','Mark and note']];
+var NAV=[['dash','Overview'],['coverage','Coverage'],['entities','Entities'],['flags','Flagged movements'],['paper','Working paper']];
+var COMP=[['Arsha Textiles','Company under review','3,100'],['Bhilosa Trading Co','Sister company','1,740'],['Karnavati Exports','Sister company','1,400']];
+var GAPS=[['Edit log is off','Changes made to entries after posting cannot be seen.'],['GSTR-2B fields are empty','Nothing can be matched against the supplier return data.'],['E-invoice fields are unused','E-invoice details cannot be looked at.']];
+var ALLV=[];
+var S={q:'',user:false,screen:'dash',tab:'entries',marks:{f1:'Open',f2:'Open',f3:'Open',f4:'Open'},notes:[],visited:{dash:1}};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function el(id){return document.getElementById(id)}
+function stepOf(sc){if(sc==='dash'||sc==='coverage')return 0;if(sc==='search')return -1;if(sc==='entities')return 1;if(sc==='flags'||/^f\d$/.test(sc))return 2;if(sc==='voucher')return 3;return 4}
+function table(head,rows,click){return '<div class="tw"><table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){var c=click&&r[0]==='PYM/2281';return '<tr class="'+(c?'click':'')+'"'+(c?' data-go="voucher"':'')+'>'+r.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+function marksUi(id){return '<div class="marks" role="group" aria-label="Mark this finding">'+['Open','Asked','Explained'].map(function(m){return '<button class="'+(S.marks[id]===m?'on':'')+'" data-mark="'+id+':'+m+'">'+m+'</button>'}).join('')+'</div>'}
+function yearChart(){
+ var rows=YEARS.map(function(y){var mark=y[3]<2;return '<div class="yr"><span class="yl">'+y[0]+'</span><div class="yb"><i style="width:'+(y[1]/920*100)+'%;background:'+(mark?'#1f8a7a':'#9db4d8')+'"></i></div><span class="yv">'+y[2]+'</span><span class="ys'+(mark?' lo':'')+'">'+(y[3]===0?'nil':y[3]+'%')+'</span></div>'}).join('');
+ return '<div class="yhead"><span></span><span></span><span>Money moving</span><span>Trade</span></div>'+rows+'<div class="legend"><span><i style="background:#1f8a7a"></i>Years where trade is under 2% of money moving</span></div>'}
+function loopChart(){
+ function node(x,y,t){return '<rect x="'+(x-62)+'" y="'+(y-24)+'" width="124" height="48" rx="12" fill="#0e1c38"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">'+t+'</text>'}
+ return '<svg viewBox="0 0 360 256" role="img" aria-label="Money going from Arsha to Bhilosa to Karnavati and back to Arsha"><defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#e4572e"/></marker></defs>'+
+ '<line x1="152" y1="52" x2="204" y2="52" stroke="#e4572e" stroke-width="3" marker-end="url(#ar)"/>'+
+ '<line x1="244" y1="82" x2="208" y2="196" stroke="#e4572e" stroke-width="3" marker-end="url(#ar)"/>'+
+ '<line x1="148" y1="196" x2="112" y2="82" stroke="#e4572e" stroke-width="3" marker-end="url(#ar)"/>'+
+ node(90,52,'Arsha')+node(270,52,'Bhilosa')+node(180,220,'Karnavati')+
+ '<text x="180" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="#17233d">3 rounds</text><text x="180" y="146" text-anchor="middle" font-size="14" fill="#5b6784">'+CR+'4.25 Cr each round</text><text x="180" y="166" text-anchor="middle" font-size="14" fill="#5b6784">4 Jan to 8 Feb 2024</text></svg>'}
+function splitChart(){
+ var s='';for(var i=0;i<9;i++)s+='<div class="blk"><b>'+CR+'95 L</b><span>'+(i+1)+'</span></div>';
+ return '<p class="chead">14 Feb 2024 \u00b7 nine payments of '+CR+'95 lakh to the same supplier</p><div class="blocks">'+s+'</div><p class="note" style="margin-top:12px">Together '+CR+'8.55 Cr. Each payment is just under '+CR+'1 Cr.</p>'}
+function journey(){var cur=stepOf(S.screen);return '<div class="journey">'+STEPS.map(function(s,i){return '<button class="jstep '+(i===cur?'cur':(S.visited[s[0]]&&i<cur?'done':''))+'" data-go="'+s[0]+'"><span class="jn">'+(i<cur?'\u2713':i+1)+'</span><span>'+s[1]+'<small>'+s[2]+'</small></span></button>'}).join('')+'</div>'}
+function nextBtn(){var c=stepOf(S.screen);if(c>=4)return '';var n=STEPS[c+1][0];if(c===2&&S.screen!=='flags')n='voucher';if(S.screen==='dash')n='coverage';return '<div class="row" style="margin-top:26px"><span class="note">Step '+(c+1)+' of 5</span><button class="btn" data-go="'+n+'">Next: '+(S.screen==='dash'?'Coverage':STEPS[c+1][1])+' \u2192</button></div>'}
+function view(){
+ var sc=S.screen,h='',fin=null;FINDINGS.forEach(function(f){if(f.id===sc)fin=f});
+ var done=0;for(var k in S.marks)if(S.marks[k]!=='Open')done++;
+ var crumb={dash:'Overview',entities:'Entities',flags:'Flagged movements',coverage:'Coverage',search:'Search',voucher:'Flagged movements / Split transfers / PYM/2281',paper:'Working paper'}[sc]||('Flagged movements / '+(fin?fin.title:''));
+ if(sc==='dash'){
+  h+='<h1>Case overview</h1><p class="sub">Arsha Textiles Pvt Ltd and two sister companies \u00b7 FY2016-17 to FY2025-26 \u00b7 GST review</p>'+
+  '<div class="tour"><span><b>New here?</b> Follow the five steps above: from overview to one flagged entry and a review note.</span><button class="btn sm" data-go="coverage">Start the walk-through \u2192</button></div>'+
+  '<div class="grid4"><div class="kpi"><strong>6,240</strong><span>vouchers across 3 companies</span><em>10 financial years</em></div><div class="kpi"><strong>'+CR+'3,553 Cr</strong><span>money moving, 10 years</span><em>Arsha only. Not turnover.</em></div><div class="kpi"><strong>'+CR+'661.1 Cr</strong><span>trade recorded</span><em>A separate measure</em></div><div class="kpi"><strong>4</strong><span>movements to review</span><em>'+done+' of 4 marked</em></div></div>'+
+  '<h2>Needs your attention</h2><div class="cards">'+FINDINGS.map(function(f){return '<button class="fcard" data-go="'+f.id+'"><div class="row" style="width:100%"><span class="sev '+f.sev.toLowerCase()+'">'+f.sev+'</span><span class="mk '+S.marks[f.id]+'">'+S.marks[f.id]+'</span></div><h3>'+f.n+'. '+f.title+'</h3><span class="fl">'+f.line+'</span><span class="fm">'+f.ev+' \u00b7 <b>'+f.money+'</b></span><span class="go">Open \u2192</span></button>'}).join('')+'</div>'+
+  '<div class="two" style="margin-top:6px"><div><h2>Money moving, by year</h2><div class="panel">'+yearChart()+'<p class="note">Totals come from Arsha\u2019s annual series only. They are not a group total, and money moving is not turnover or income.</p></div></div><div><h2>Data covered</h2><div class="panel cov">'+COMP.map(function(c){return '<div class="covrow"><span>'+c[0]+'</span><div class="covbar"><i style="width:100%"></i></div><em style="font-style:normal;color:#5b6784;text-align:right">'+c[2]+'</em></div>'}).join('')+'<p class="note" style="margin:6px 0 2px">Vouchers per company. Three gaps in the books limit what can be looked at.</p><button class="btn ghost sm" data-go="coverage">See coverage and gaps \u2192</button></div></div></div>'+nextBtn();
+ }else if(sc==='coverage'){
+  h+='<h1>Coverage</h1><p class="sub">What was loaded, and what the books cannot show. Read this before the findings.</p>'+
+  '<div class="grid4"><div class="kpi"><strong>3</strong><span>companies</span></div><div class="kpi"><strong>10</strong><span>financial years</span></div><div class="kpi"><strong>6,240</strong><span>vouchers</span></div><div class="kpi"><strong>29</strong><span>GST numbers in the books</span></div></div>'+
+  '<h2>Companies loaded</h2><div class="list">'+COMP.map(function(c){return '<div class="li"><div><strong>'+c[0]+'</strong><span>'+c[1]+' \u00b7 FY2016-17 to FY2025-26</span></div><b>'+c[2]+' vouchers</b></div>'}).join('')+'</div>'+
+  '<h2>Gaps in the books</h2><div style="display:grid;gap:10px">'+GAPS.map(function(g){return '<div class="gap"><strong>'+g[0]+'</strong><br><span class="fl">'+g[1]+'</span></div>'}).join('')+'</div><p class="note">A gap means something cannot be looked at. It is not a sign that the books are clean. Coverage is the demo load, not a completeness certificate.</p>'+nextBtn();
+ }else if(sc==='search'){
+  var q=S.q.trim().toLowerCase(),res=[];
+  if(q){SPLIT.forEach(function(r){if((r[0]+' '+r[2]+' '+r[1]).toLowerCase().indexOf(q)>-1)res.push([r[0]+' \u00b7 '+r[3],r[1]+' \u00b7 '+r[2],r[0]==='PYM/2281'?'voucher':'f1'])});
+   LOOP.forEach(function(r){if((r[1]+' '+r[2]+' '+r[0]).toLowerCase().indexOf(q)>-1)res.push([r[1]+' \u00b7 '+r[3],r[0]+' \u00b7 '+r[2],'f3'])});
+   CP.forEach(function(r){if(r[0].toLowerCase().indexOf(q)>-1)res.push([r[0],r[1]+' \u00b7 '+r[2],r[3]||'entities'])});
+   ENT.forEach(function(r){if(r.name.toLowerCase().indexOf(q)>-1)res.push([r.name,r.role,'entities'])});
+   FINDINGS.forEach(function(r){if((r.title+' '+r.line).toLowerCase().indexOf(q)>-1)res.push(['Finding '+r.n+': '+r.title,r.line,r.id])})}
+  var shown=res.slice(0,12);
+  h+='<h1>Search</h1><p class="sub">'+(q?res.length+' result'+(res.length===1?'':'s')+' for \u201c'+esc(S.q)+'\u201d in the dummy case'+(res.length>12?' (first 12 shown)':''):'Type a voucher number or a party name.')+'</p>'+(shown.length?'<div class="list">'+shown.map(function(r){return '<div class="li click" data-go="'+r[2]+'"><div><strong>'+esc(r[0])+'</strong><span>'+esc(r[1])+'</span></div><u>Open \u2192</u></div>'}).join('')+'</div>':'<div class="panel"><strong>'+(q?'Nothing matches.':'Try one of these.')+'</strong><p class="note">Examples: PYM/2281, Madhav, Rudraksh, Karnavati.</p></div>');
+ }else if(sc==='entities'){
+  h+='<h1>Entities</h1><p class="sub">Who moves money with whom, FY24. Amounts in '+CR+' crore.</p><div class="list">'+ENT.map(function(e){return '<div class="li" style="display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:center"><div><strong>'+e.name+'</strong><span>'+e.role+'</span></div><div style="display:grid;gap:6px"><div style="display:grid;grid-template-columns:1fr 100px;gap:8px;align-items:center"><div class="covbar" style="height:12px"><i style="width:'+e.inn/62*100+'%"></i></div><span>In '+CR+e.inn+' Cr</span></div><div style="display:grid;grid-template-columns:1fr 100px;gap:8px;align-items:center"><div class="covbar" style="height:12px"><i style="width:'+e.out/62*100+'%;background:#c99a3a"></i></div><span>Out '+CR+e.out+' Cr</span></div></div></div>'}).join('')+'</div>'+
+  '<h2>Outside parties</h2><div class="list">'+CP.map(function(c){return '<div class="li'+(c[3]?' click':'')+'"'+(c[3]?' data-go="'+c[3]+'"':'')+'><div><strong>'+c[0]+'</strong><span>'+c[1]+'</span></div><b>'+c[2]+'</b>'+(c[3]?'<u>Finding \u2192</u>':'')+'</div>'}).join('')+'</div>'+nextBtn();
+ }else if(sc==='flags'){
+  h+='<h1>Flagged movements</h1><p class="sub">Four movements to look at. A flag is a prompt for review, not a verdict.</p><div class="list">'+FINDINGS.map(function(f){return '<div class="li click" data-go="'+f.id+'"><span class="sev '+f.sev.toLowerCase()+'">'+f.sev+'</span><div><strong>'+f.n+'. '+f.title+'</strong><span>'+f.line+'</span></div><span class="mk '+S.marks[f.id]+'">'+S.marks[f.id]+'</span><u>Open \u2192</u></div>'}).join('')+'</div>'+nextBtn();
+ }else if(fin){
+  h+='<button class="back" data-go="flags">\u2190 Flagged movements</button><div class="row"><div><span class="sev '+fin.sev.toLowerCase()+'">'+fin.sev+'</span><h1 style="margin-top:6px">'+fin.n+' of 4 \u00b7 '+fin.title+'</h1></div>'+marksUi(fin.id)+'</div><p class="key">'+fin.line+'</p>';
+  if(sc==='f1')h+='<div class="panel">'+splitChart()+'</div><h2>The entries behind it</h2>'+table(['Voucher','Date','Party','Amount'],SPLIT,true)+'<p class="note">Open PYM/2281 to see the voucher itself.</p><div style="margin-top:14px"><button class="btn" data-go="voucher">Open voucher PYM/2281 \u2192</button></div>';
+  if(sc==='f2')h+='<div class="list"><div class="li"><div><strong>Rudraksh Trading Co</strong><span>GST number 24XXXX\u2026X3R8 is not valid. No other GST number appears for this supplier.</span></div><b>'+CR+'6.7 Cr paid</b></div><div class="li"><div><strong>Kesariya Impex</strong><span>GST number 24XXXX\u2026X7Q2 is not valid.</span></div><b>'+CR+'1.1 Cr paid</b></div></div><p class="note">A not-valid number can mean a fake dealer or a typing error carried forward. The paper trail decides which.</p>';
+  if(sc==='f3')h+='<div class="tabs"><button class="'+(S.tab==='entries'?'on':'')+'" data-tab="entries">Picture</button><button class="'+(S.tab==='table'?'on':'')+'" data-tab="table">Entries</button></div>'+(S.tab==='entries'?'<div class="panel" style="max-width:560px">'+loopChart()+'<p class="note">Arsha pays Bhilosa, Bhilosa pays Karnavati, and Karnavati pays Arsha back. Each round is '+CR+'4.25 Cr.</p></div>':table(['Date','Voucher','Leg','Amount'],LOOP))+'<p class="note">Identical amounts and quick returns can have honest explanations.</p>';
+  if(sc==='f4')h+='<div class="panel">'+yearChart()+'</div><h2>Year by year</h2>'+table(['Year','Money moving','Trade share'],YEARS.map(function(y){return [y[0],y[2],y[3]+'%']}));
+  h+='<h2>What would settle it</h2><p class="settle">'+SETTLE[fin.id]+'</p>';
+  if(sc!=='f1')h+='<div class="row" style="margin-top:22px"><span class="note">Step 3 of 5</span><button class="btn" data-go="voucher">Next: see a voucher \u2192</button></div>';
+ }else if(sc==='voucher'){
+  h+='<button class="back" data-go="f1">\u2190 Split transfers</button><h1>Payment voucher PYM/2281</h1><p class="sub">One entry, shown as entered. Nothing here is changed.</p><div class="doc"><div class="row"><span class="sev high">1 of 9 in finding 1</span><span class="note" style="margin:0">Payment voucher</span></div><div class="amt" style="margin-top:12px">'+CR+'95,00,000</div><dl><dt>Date</dt><dd>14 Feb 2024</dd><dt>Party</dt><dd>Madhav Polymers \u00b7 supplier</dd><dt>Entry</dt><dd>Bank account to Madhav Polymers</dd><dt>Narration</dt><dd>Being payment against invoice MP/2024/118</dd><dt>Same day</dt><dd>8 more payments of '+CR+'95 lakh to this party</dd></dl></div>'+
+  '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn ghost" data-go="f1">See all nine</button><button class="btn" data-go="paper">Next: mark and write a note \u2192</button></div><p class="note">Step 4 of 5</p>';
+ }else if(sc==='paper'){
+  h+='<h1>Working paper</h1><p class="sub">Where the review stands. Marks and notes are the officer\'s.</p>'+journeyDone(done)+table(['#','Finding','Mark'],FINDINGS.map(function(f){return [f.n,f.title,S.marks[f.id]]}))+
+  '<h2>Add a review note</h2><div class="panel"><label style="font-size:.8rem;font-weight:700;color:#5b6784" for="nt">Note on a finding</label><div class="marks" style="margin:8px 0">'+FINDINGS.map(function(f){return '<button data-notefor="'+f.id+'" class="'+(S.nf===f.id||(!S.nf&&f.id==='f1')?'on':'')+'">'+f.n+'</button>'}).join('')+'</div><textarea class="ta" id="nt" placeholder="For example: asked for the invoices behind the nine payments."></textarea><div style="margin-top:10px"><button class="btn sm" data-addnote="1">Add note</button></div>'+(S.notes.length?'<div class="notes">'+S.notes.map(function(n){return '<div class="nt"><small>Finding '+n[0]+' \u00b7 just now</small>'+esc(n[1])+'</div>'}).join('')+'</div>':'')+'</div><p class="note">The screens arrange the books and point to entries. They do not prove or clear anyone. Notes are not saved.</p><div style="margin-top:14px"><button class="btn ghost" data-go="dash">Back to overview</button></div>';
+ }
+ return '<div class="app"><aside class="side"><div class="brand"><i></i>Officer view</div><nav>'+NAV.map(function(n){var on=(sc===n[0])||(n[0]==='flags'&&(/^f\d$/.test(sc)||sc==='voucher'));return '<button class="'+(on?'on':'')+'" data-go="'+n[0]+'">'+n[1]+(n[0]==='flags'?'<span class="badge">4</span>':'')+'</button>'}).join('')+'</nav><div class="sidecase"><span>Case</span><strong>Arsha Textiles Pvt Ltd</strong><span>GST review \u00b7 3 companies</span></div></aside><div class="main"><div class="top"><span class="crumb">Case / <b>'+crumb+'</b></span><form class="srch" data-search="1"><input id="q" value="'+esc(S.q)+'" placeholder="Search voucher or party, e.g. PYM/2281" aria-label="Search"><button class="btn sm" type="submit">Search</button></form><div class="acts"><button class="btn ghost xs" data-signout="1">Sign out</button><div class="avatar">AO</div></div></div><div class="page">'+(sc==='checks'?'':journey())+h+'</div><div class="foot">Simulated demo screens. Dummy data throughout. Marks and notes stay on this page only and are not saved.</div></div></div>';
+}
+function journeyDone(d){return '<div class="tour" style="margin-bottom:14px"><span><b>'+d+' of 4</b> findings marked. '+(d===4?'Every finding has a mark.':'Open a finding to mark it.')+'</span><span>'+FINDINGS.map(function(f){return '<button class="btn ghost sm" data-go="'+f.id+'" style="margin-left:4px">'+f.n+'</button>'}).join('')+'</span></div>'}
+function login(){return '<div class="login"><div class="login-l"><div class="brand" style="margin:0"><i></i>Officer view</div><h1>See the books clearly before you ask a question.</h1><p>See what moves, who it moves with, and which entries to look at first.</p><ul><li>Starts with an overview of the work covered</li><li>Shows each flagged movement with its entries</li><li>Never calls anyone guilty or clears anyone</li></ul></div><div class="login-r"><div class="lbox"><h2>Sign in</h2><p class="sub" style="margin-bottom:6px">Demo only. Any entry works.</p><label>Officer ID</label><input value="officer.demo" aria-label="Officer ID"><label>Password</label><input type="password" value="demo-password" aria-label="Password"><button class="btn full" data-login="1">Open case \u2192</button><p class="hint">Opens the dummy case: Arsha Textiles Pvt Ltd.</p></div></div></div>'}
+function render(){el('app').innerHTML=S.user?view():login()}
+function toast(t){var e=el('toast');e.innerHTML='<div class="toast">'+t+'</div>';setTimeout(function(){e.innerHTML=''},1800)}
+el('app').addEventListener('submit',function(e){var f=e.target.closest('[data-search]');if(f){e.preventDefault();S.q=el('q').value;S.screen='search';render();window.scrollTo(0,0);var i=el('q');i.focus()}});
+el('app').addEventListener('click',function(e){
+ var t=e.target.closest('[data-signout]');if(t){S.user=false;S.screen='dash';render();window.scrollTo(0,0);return}
+ t=e.target.closest('[data-login]');if(t){S.user=true;render();window.scrollTo(0,0);return}
+ t=e.target.closest('[data-mark]');if(t){var p=t.getAttribute('data-mark').split(':');S.marks[p[0]]=p[1];render();toast('Marked '+p[1]);return}
+ t=e.target.closest('[data-tab]');if(t){S.tab=t.getAttribute('data-tab');render();return}
+ t=e.target.closest('[data-notefor]');if(t){S.nf=t.getAttribute('data-notefor');var v=el('nt').value;render();el('nt').value=v;return}
+ t=e.target.closest('[data-addnote]');if(t){var v=el('nt').value.trim();if(!v){toast('Write a note first');return}S.notes.push([(S.nf||'f1').slice(1),v]);render();toast('Note added');return}
+ t=e.target.closest('[data-go]');if(t){S.screen=t.getAttribute('data-go');S.tab='entries';S.visited[S.screen]=1;render();window.scrollTo(0,0)}
+});
+render();
+</script></body></html>
